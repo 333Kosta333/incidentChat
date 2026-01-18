@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <changeSet id="20260118-incident-chat-room-add-columns" author="copilot">
+        <comment>Add creator_id and status to room table if not exist and create indexes</comment>
+        <sql>
+            ALTER TABLE room ADD COLUMN IF NOT EXISTS creator_id uuid;
+        </sql>
+        <sql>
+            ALTER TABLE room ADD COLUMN IF NOT EXISTS status varchar(32) DEFAULT 'OPEN';
+        </sql>
+        <sql>
+            CREATE INDEX IF NOT EXISTS idx_room_creator_id ON room (creator_id);
+        </sql>
+        <sql>
+            CREATE INDEX IF NOT EXISTS idx_room_status ON room (status);
+        </sql>
+
+        <sql>
+            CREATE INDEX IF NOT EXISTS idx_message_room_createdat ON message (room_id, created_at);
+        </sql>
+        <sql>
+            CREATE INDEX IF NOT EXISTS idx_message_createdat ON message (created_at);
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>
